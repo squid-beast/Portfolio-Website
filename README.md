@@ -1,10 +1,10 @@
 # Lohith Kumar Neerukonda, portfolio
 
-One-page site for job applications. The page turns from day to night as you scroll: enterprise work by day, side products by night. The sky, sun, moon and stars are drawn on a canvas from scroll position (`components/Sky.tsx`); no images, no gradients, no animation loop.
+The source of [lohithkumar.com](https://lohithkumar.com): one page of plain text covering work, research, projects and education.
 
-- `content/site.ts` holds every word on the page: profile, roles, projects, skills, education, graph data. Edit that, not the markup.
-- `app/page.tsx` is the page. `components/Sky.tsx` is the scroll-driven scene. Fonts: Hanken Grotesk and DM Mono via next/font. `components/Cursor.tsx` is the ring-and-dot cursor (pointer devices only). `components/Scramble.tsx` decodes text into place; `components/Now.tsx` is the live day-shift/night-shift clock (America/Detroit).
-- Set `NEXT_PUBLIC_SITE_URL` (for example `https://lohithkumar.dev`) so canonical URLs, sitemap and OG image use the real domain. On Vercel it falls back to the production URL automatically.
+- `content/site.ts` holds every word on the page. Edit that, not the markup.
+- `app/page.tsx` is the page. `app/globals.css` holds the colours (light and dark) and link styles.
+- It uses one typeface (Hanken Grotesk, through `next/font`) and ships no client components. Jobs open with the browser's `<details>` element.
 
 ```bash
 npm install
@@ -12,4 +12,4 @@ npm run dev
 npm run build
 ```
 
-No analytics, no cookies, no forms, no header: the page is the navigation. Deploys as a static Next.js site on Vercel.
+The page is static and deploys on Vercel. Canonical URLs, the sitemap and the share image use the Vercel production domain. Set `NEXT_PUBLIC_SITE_URL` to override it.
