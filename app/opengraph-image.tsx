@@ -25,7 +25,6 @@ async function hanken(): Promise<ArrayBuffer | null> {
 
 export default async function OpenGraphImage() {
   const font = await hanken();
-  const display = font ? "Hanken" : "sans-serif";
   return new ImageResponse(
     (
       <div
@@ -34,29 +33,17 @@ export default async function OpenGraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "64px 72px",
-          background: "#f3ecdd",
-          color: "#171411",
-          position: "relative",
+          justifyContent: "center",
+          padding: "0 96px",
+          background: "#fcfcfc",
+          color: "#1a1a1a",
+          fontFamily: font ? "Hanken" : "sans-serif",
+          fontSize: 64,
+          lineHeight: 1.35,
         }}
       >
-        <div style={{ position: "absolute", right: 96, top: 72, width: 300, height: 300, borderRadius: 150, background: "#ff6a2a" }} />
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 120, background: "#e3d8c0" }} />
-        <div style={{ display: "flex", fontSize: 22, letterSpacing: 3, textTransform: "uppercase", opacity: 0.7, fontFamily: "monospace" }}>
-          {profile.name} · {profile.location}
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", position: "relative" }}>
-          <div style={{ display: "flex", fontFamily: display, fontSize: 136, lineHeight: 0.95, letterSpacing: -5, fontWeight: 500 }}>
-            Lohith Kumar
-          </div>
-          <div style={{ display: "flex", fontSize: 38, marginTop: 28, maxWidth: 760, lineHeight: 1.2 }}>
-            By day, enterprise software. By night, my own products.
-          </div>
-        </div>
-        <div style={{ display: "flex", fontSize: 22, letterSpacing: 3, textTransform: "uppercase", opacity: 0.7, fontFamily: "monospace", position: "relative" }}>
-          Full-stack software engineer · open to full-time roles
-        </div>
+        <div style={{ display: "flex" }}>{profile.name}</div>
+        <div style={{ display: "flex", color: "#666666" }}>{profile.role}</div>
       </div>
     ),
     {
