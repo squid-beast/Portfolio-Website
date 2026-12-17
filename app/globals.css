@@ -5,14 +5,14 @@
   --bg: #fcfcfc;
   --fg: #1a1a1a;
   --muted: #666666;
-  --underline: #b8b8b8;
+  --underline: #858585;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121212;
     --fg: #ececec;
     --muted: #9b9b9b;
-    --underline: #5c5c5c;
+    --underline: #737373;
   }
 }
 

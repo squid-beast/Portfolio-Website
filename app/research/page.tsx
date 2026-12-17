@@ -13,11 +13,11 @@ export default function Research() {
             <div key={s.title}>
               <h3 className="text-muted">{s.title}</h3>
               <p>{s.text}</p>
-              {s.title === "Result" ? (
+              {s.table ? (
                 <table className="mt-4 w-full tabular-nums">
                   <thead>
                     <tr className="text-muted">
-                      {study.table.head.map((h, i) => (
+                      {s.table.head.map((h, i) => (
                         <th key={h} scope="col" className={`pb-1 font-normal ${i ? "text-right" : "text-left"}`}>
                           {h || <span className="sr-only">Measure</span>}
                         </th>
@@ -25,7 +25,7 @@ export default function Research() {
                     </tr>
                   </thead>
                   <tbody>
-                    {study.table.rows.map(([name, ...values]) => (
+                    {s.table.rows.map(([name, ...values]) => (
                       <tr key={name}>
                         <th scope="row" className="py-1 text-left font-normal">
                           {name}
@@ -42,7 +42,7 @@ export default function Research() {
               ) : null}
             </div>
           ))}
-          <Links items={study.links} />
+          <Links items={study.links} of={study.name} />
         </div>
       </section>
 
@@ -51,7 +51,7 @@ export default function Research() {
         <div className="max-w-[62ch] space-y-3">
           <p className="text-muted">{publication.line}</p>
           <p>{publication.text}</p>
-          <Links items={publication.links} />
+          <Links items={publication.links} of={publication.name} />
         </div>
       </section>
     </Page>
