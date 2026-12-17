@@ -35,6 +35,7 @@ vercel.json                 tells Vercel to build with Next.js
 - `siteUrl` falls back to Vercel's production URL, then localhost. Set `NEXT_PUBLIC_SITE_URL` to override.
 - A page that sets its own `openGraph` loses the inherited share image, so `pageMetadata` names it.
 - `favicon.ico` and `apple-icon.png` are rendered from `icon.svg`. Regenerate them if the SVG changes.
+- The share image falls back to a system font if Google Fonts is unreachable during the build.
 - Update `profile.updated` when copy changes, because the sitemap uses it.
 - LinkedIn and IJRAR refuse automated requests. The link check reports them as `refused` and doesn't fail.
 - GitHub pauses scheduled workflows in a public repo after 60 days without activity. Re-enable the check in the Actions tab.

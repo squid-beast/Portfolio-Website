@@ -70,12 +70,16 @@ export function Row({ name, line, years }: { name: ReactNode; line?: ReactNode; 
   );
 }
 
-export function Links({ items }: { items: readonly { name: string; href: string }[] }) {
+/** `of` names what the links belong to, so a screen reader hears "Code, Swamp" instead of "Code". */
+export function Links({ items, of }: { items: readonly { name: string; href: string }[]; of?: string }) {
   return (
     <ul className="flex flex-wrap gap-x-6 gap-y-5">
       {items.map((l) => (
         <li key={l.href}>
-          <a href={l.href}>{l.name}</a>
+          <a href={l.href}>
+            {l.name}
+            {of ? <span className="sr-only">, {of}</span> : null}
+          </a>
         </li>
       ))}
     </ul>

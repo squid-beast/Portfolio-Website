@@ -232,6 +232,14 @@ export const study = {
     {
       title: "Result",
       text: "Reuse went up on 1 task, down on 3 and stayed the same on 26. That isn't a significant difference (sign test, p = 0.625). The list cost about 20% more input tokens per task.",
+      table: {
+        head: ["", "No list", "With list"],
+        rows: [
+          ["Reuse recall", "0.72", "0.65"],
+          ["Tasks resolved", "60.0%", "56.7%"],
+          ["Input tokens per task", "70,448", "84,518"],
+        ],
+      },
     },
     {
       title: "What I learned",
@@ -242,14 +250,6 @@ export const study = {
       text: "This is a pilot with one model, 30 Python tasks and one run per list, so it can only detect large differences.",
     },
   ],
-  table: {
-    head: ["", "No list", "With list"],
-    rows: [
-      ["Reuse recall", "0.72", "0.65"],
-      ["Tasks resolved", "60.0%", "56.7%"],
-      ["Input tokens per task", "70,448", "84,518"],
-    ],
-  },
   links: [
     { name: "Paper", href: "https://github.com/squid-beast/reuse-aware-agent/blob/main/paper/PAPER.md" },
     { name: "Code and saved runs", href: "https://github.com/squid-beast/reuse-aware-agent" },

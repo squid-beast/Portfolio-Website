@@ -7,7 +7,7 @@ export default function NotFound() {
     <main className="mx-auto max-w-[46rem] px-6 py-16 sm:py-28">
       <h1 className="font-medium">Page not found</h1>
       <p className="mt-5">
-        This site has one page. <Link href="/">Go to it</Link>
+        There is nothing at this address. <Link href="/">Go to the overview</Link>
       </p>
     </main>
   );

@@ -11,7 +11,7 @@ export default function Projects() {
           <h2 className="font-medium">{p.name}</h2>
           <p>{p.text}</p>
           <p className="text-muted">{p.tools.join(", ")}</p>
-          <Links items={p.links} />
+          <Links items={p.links} of={p.name} />
         </section>
       ))}
     </Page>
